@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thibaut Belin | Photographie Rurale</title>
+    <style>
+        /* --- BASE --- */
+        body {
+            font-family: 'Garamond', serif;
+            margin: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* --- BARRE DE NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(18, 18, 18, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(196, 164, 132, 0.2);
+        }
+
+        nav .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-weight: bold;
+            color: #c4a484;
+            letter-spacing: 2px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a.active {
+            color: #c4a484;
+            border-bottom: 2px solid #c4a484;
+        }
+
+        /* --- EN-TÊTE (4 COLONNES) --- */
+        header {
+            height: 85vh;
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header-col {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+            filter: grayscale(50%);
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .header-col:hover {
+            flex: 2;
+            filter: grayscale(0%);
+        }
+
+        .header-title {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+            width: 100%;
+        }
+
+        .header-title h1 {
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        /* --- CONTENU --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #c4a484;
+            border-bottom: 1px solid #333;
+            padding-bottom: 1rem;
+        }
+
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        /* --- GALERIE --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .photo-card {
+            position: relative;
+            overflow: hidden;
+            background: #1a1a1a;
+            cursor: pointer;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- LIGHTBOX (AGRANDISSEMENT) --- */
+        #lightbox {
+            position: fixed;
+            z-index: 2000;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 85%;
+            border: 2px solid #c4a484;
+        }
+
+        /* --- FORMULAIRE DE CONTACT --- */
+        .contact-section {
+            background: #1a1a1a;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #121212;
+            border: 1px solid #333;
+            color: #fff;
+            font-family: 'Garamond', serif;
+            border-radius: 4px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #c4a484;
+        }
+
+        .btn-contact {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 18px 45px;
+            background: transparent;
+            border: 1px solid #c4a484;
+            color: #c4a484;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-contact:hover {
+            background: #c4a484;
+            color: #121212;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: #000;
+        }
+
+        .social-links { margin-bottom: 2rem; }
+        .social-links a {
+            color: #c4a484;
+            text-decoration: none;
+            margin: 0 10px;
+            border: 1px solid rgba(196, 164, 132, 0.3);
+            padding: 8px 15px;
+            transition: 0.3s;
+        }
+
+        /* --- RESPONSIVE (MOBILE) --- */
+        @media (max-width: 768px) {
+            header { flex-direction: column; height: 100vh; }
+            .header-col { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
+            .nav-links { display: none; } /* Cache le menu sur petit mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">THIBAUT BELIN</a>
+            <div class="nav-links">
+                <a href="#home">Accueil</a>
+                <a href="#about">À propos</a>
+                <a href="#portfolio">Galerie</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="header-title">
+            <h1>Thibaut Belin</h1>
+            <p>L'âme du monde rural</p>
+        </div>
+        <div class="header-col" style="background-image: url('images/dommaine.webp');"></div>
+        <div class="header-col" style="background-image: url('images/moisson.webp');"></div>
+        <div class="header-col" style="background-image: url('images/vache.webp');"></div>
+        <div class="header-col" style="background-image: url('images/semi.webp');"></div>
+    </header>
+
+    <div id="lightbox"><img src="" alt="Agrandissement"></div>
+
+    <div class="container">
+        <section id="about">
+            <h2>À propos</h2>
+            <p>Passionné par le monde agricole , je redécouvre mon territoire en le capturant de haut. Du machinisme aux élevages, chaque instant mérite d'être immortalisé.
+
+Bien que je débute dans la photographie, mon regard est porté par une envie d'apprendre et de mettre en valeur tout ce qui m'entoure. Je suis ouvert à toutes les propositions pour relever de nouveaux défis à vos côtés.</p>
+        </section>
+
+        <section id="portfolio">
+            <h2>Galerie d'instants</h2>
+            <div class="gallery">
+                <div class="photo-card"><img src="images/village1.webp" alt="Printemps"></div>
+                <div class="photo-card"><img src="images/village2.webp" alt="Été"></div>
+                <div class="photo-card"><img src="images/village3.webp" alt="Automne"></div>
+                <div class="photo-card"><img src="images/village4.webp" alt="Hiver"></div>
+            </div>
+        </section>
+    </div>
+
+    <section id="contact" class="contact-section">
+        <h2>Un projet ?</h2>
+	<p> N'hésitez pas a me contacter !</p>
+        <div class="contact-container">
+            <form action="https://formspree.io/f/xnjwavjr" method="POST" class="contact-form">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Votre Nom" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Votre Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" rows="5" placeholder="Votre Message" required></textarea>
+                </div>
+                <button type="submit" class="btn-contact">Envoyer le message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.instagram.com/thibaut_belin48/">INSTAGRAM</a>
+            <a href="https://www.facebook.com/profile.php?id=100089938278735&locale=fr_FR">FACEBOOK</a>
+        </div>
+        <p style="font-size: 0.8rem; color: #444;">&copy; 2026 - Tous droits réservé - Thibaut Belin - Photographie Agricole</p>
+    </footer>
+
+    <script>
+        // 1. Scroll Spy (Allumage du menu)
+        const sections = document.querySelectorAll("section, header");
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach(section => {
+                if (window.pageYOffset >= (section.offsetTop - 150)) {
+                    current = section.getAttribute("id");
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) link.classList.add("active");
+            });
+        });
+
+        // 2. Lightbox (Agrandissement photos)
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = lightbox.querySelector('img');
+        const galleryImgs = document.querySelectorAll('.photo-card img');
+
+        galleryImgs.forEach(img => {
+            img.addEventListener('click', () => {
+                lightbox.style.display = 'flex';
+                lightboxImg.src = img.src;
+            });
+        });
+
+        lightbox.addEventListener('click', () => {
+            lightbox.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
